@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="ja">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Moodle / ELMS Helper</title>
+    <link rel="stylesheet" href="styles/ui.css" />
+  </head>
+  <body class="popup-body">
+    <header class="topbar">
+      <h1>Moodle / ELMS Helper</h1>
+      <div class="topbar-actions">
+        <a class="btn btn-ghost-light hidden" id="open-elms-btn" href="#" target="_blank" rel="noopener noreferrer">LMSを開く</a>
+        <button type="button" class="btn btn-ghost-light" id="open-options-btn">設定</button>
+      </div>
+    </header>
+
+    <div id="site-enable-bar" class="site-enable-bar hidden">
+      <span id="site-enable-text" class="site-enable-text">このサイトはまだ有効化されていません</span>
+      <button type="button" id="site-enable-btn" class="btn btn-primary">このサイトを有効化</button>
+    </div>
+
+    <div class="toolbar">
+      <input type="search" id="search-input" class="input grow" placeholder="課題・科目を検索" />
+      <select id="dark-mode-select" class="select" title="ダークモード">
+        <option value="auto">配色: 自動</option>
+        <option value="on">配色: ダーク</option>
+        <option value="off">配色: ライト</option>
+      </select>
+      <button type="button" class="btn" id="export-ics-btn" title="全課題を.icsファイルで出力">.ics</button>
+    </div>
+
+    <ul id="deadline-list" class="list"></ul>
+
+    <footer class="footer-bar">
+      <span id="cache-status">キャッシュ未取得</span>
+      <span id="summary-count">0件</span>
+    </footer>
+
+    <script type="module" src="popup/popup.js"></script>
+  </body>
+</html>

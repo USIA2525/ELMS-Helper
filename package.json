@@ -1,0 +1,37 @@
+{
+  "name": "elms-helper",
+  "version": "1.1.0",
+  "private": true,
+  "type": "module",
+  "license": "MIT",
+  "author": "USIA2525",
+  "description": "任意の Moodle（LMS / ELMS）に課題締切カウントダウン・提出色分け・ダッシュボード集約・Googleカレンダー連携・ダークモード・締切通知を提供する Manifest V3 ブラウザ拡張機能",
+  "keywords": [
+    "chrome-extension",
+    "manifest-v3",
+    "moodle",
+    "elms",
+    "lms",
+    "university",
+    "deadline",
+    "dark-mode"
+  ],
+  "scripts": {
+    "icons": "node scripts/generate-icons.mjs",
+    "typecheck": "tsc --noEmit",
+    "build": "node scripts/generate-icons.mjs && tsc --noEmit && node scripts/build.mjs",
+    "watch": "node scripts/build.mjs --watch",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "zip": "cd dist && python3 -m zipfile -c ../elms-helper-dist.zip ."
+  },
+  "devDependencies": {
+    "@types/chrome": "^0.0.321",
+    "@types/jsdom": "^30.0.0",
+    "@types/node": "^22.15.0",
+    "esbuild": "^0.25.0",
+    "jsdom": "^26.1.0",
+    "typescript": "^5.8.3",
+    "vitest": "^3.1.2"
+  }
+}

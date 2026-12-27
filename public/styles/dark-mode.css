@@ -1,0 +1,245 @@
+/* ELMS Helper - Semantic Dark Mode for Moodle 3.x & 4.x (Boost / Classic) */
+
+html.elms-helper-dark {
+  color-scheme: dark;
+  --eh-bg-page: #0f172a;
+  --eh-bg-surface: #1e293b;
+  --eh-bg-elevated: #273449;
+  --eh-bg-hover: #334155;
+  --eh-border: #334155;
+  --eh-text: #e2e8f0;
+  --eh-text-strong: #f8fafc;
+  --eh-text-muted: #94a3b8;
+  --eh-link: #38bdf8;
+  --eh-link-hover: #7dd3fc;
+}
+
+/* Base page & Moodle 4.x Boost containers (#topofscroll, .main-inner, #page-header) */
+html.elms-helper-dark,
+html.elms-helper-dark body,
+html.elms-helper-dark #page,
+html.elms-helper-dark #page-wrapper,
+html.elms-helper-dark #page-content,
+html.elms-helper-dark #topofscroll,
+html.elms-helper-dark #page.drawers .main-inner,
+html.elms-helper-dark .main-inner,
+html.elms-helper-dark #page-header,
+html.elms-helper-dark #region-main-box,
+html.elms-helper-dark #region-main,
+html.elms-helper-dark .page-header-headings {
+  background-color: var(--eh-bg-page) !important;
+  color: var(--eh-text) !important;
+}
+
+html.elms-helper-dark #topofscroll,
+html.elms-helper-dark #page.drawers .main-inner,
+html.elms-helper-dark .main-inner {
+  border-color: var(--eh-border) !important;
+  box-shadow: none !important;
+}
+
+/* Headings */
+html.elms-helper-dark h1,
+html.elms-helper-dark h2,
+html.elms-helper-dark h3,
+html.elms-helper-dark h4,
+html.elms-helper-dark h5,
+html.elms-helper-dark h6,
+html.elms-helper-dark .h1,
+html.elms-helper-dark .h2,
+html.elms-helper-dark .h3,
+html.elms-helper-dark .h4,
+html.elms-helper-dark .h5,
+html.elms-helper-dark .h6 {
+  color: var(--eh-text-strong) !important;
+}
+
+/* Navbar, primary navigation, active tabs, and header icons */
+html.elms-helper-dark .navbar,
+html.elms-helper-dark .navbar-light,
+html.elms-helper-dark .navbar.fixed-top,
+html.elms-helper-dark .primary-navigation,
+html.elms-helper-dark .moremenu .nav-tabs {
+  background-color: var(--eh-bg-surface) !important;
+  color: var(--eh-text) !important;
+  border-color: var(--eh-border) !important;
+}
+
+html.elms-helper-dark .navbar .nav-link,
+html.elms-helper-dark .navbar .navbar-brand,
+html.elms-helper-dark .primary-navigation .navigation .nav-link,
+html.elms-helper-dark .moremenu .nav-link {
+  color: var(--eh-text) !important;
+}
+
+html.elms-helper-dark .navbar .nav-link:hover,
+html.elms-helper-dark .navbar .nav-link:focus,
+html.elms-helper-dark .primary-navigation .navigation .nav-link:hover,
+html.elms-helper-dark .moremenu .nav-link:hover {
+  background-color: var(--eh-bg-elevated) !important;
+  color: var(--eh-text-strong) !important;
+}
+
+html.elms-helper-dark .navbar .nav-link.active,
+html.elms-helper-dark .primary-navigation .navigation .nav-link.active,
+html.elms-helper-dark .moremenu .nav-link.active {
+  background-color: var(--eh-bg-elevated) !important;
+  color: var(--eh-link) !important;
+  border-bottom-color: var(--eh-link) !important;
+}
+
+html.elms-helper-dark .navbar .icon,
+html.elms-helper-dark .navbar .fa,
+html.elms-helper-dark .navbar .btn-icon,
+html.elms-helper-dark .navbar .popover-region-toggle,
+html.elms-helper-dark .navbar .dropdown-toggle {
+  color: var(--eh-text) !important;
+}
+
+/* Surfaces: cards, blocks, drawers, modals, dropdowns, popovers, footer */
+html.elms-helper-dark .bg-white,
+html.elms-helper-dark .card,
+html.elms-helper-dark .card-body,
+html.elms-helper-dark .card-header,
+html.elms-helper-dark .card-footer,
+html.elms-helper-dark .dashboard-card,
+html.elms-helper-dark .block,
+html.elms-helper-dark .block_recentlyaccessedcourses .dashboard-card,
+html.elms-helper-dark .block_myoverview .dashboard-card,
+html.elms-helper-dark .drawer,
+html.elms-helper-dark .drawerheader,
+html.elms-helper-dark .drawercontent,
+html.elms-helper-dark .modal-content,
+html.elms-helper-dark .modal-header,
+html.elms-helper-dark .modal-footer,
+html.elms-helper-dark .dropdown-menu,
+html.elms-helper-dark .popover,
+html.elms-helper-dark .popover-body,
+html.elms-helper-dark .popover-region-container,
+html.elms-helper-dark .popover-region-header-container,
+html.elms-helper-dark .popover-region-footer-container,
+html.elms-helper-dark .list-group-item,
+html.elms-helper-dark #page-footer,
+html.elms-helper-dark footer {
+  background-color: var(--eh-bg-surface) !important;
+  color: var(--eh-text) !important;
+  border-color: var(--eh-border) !important;
+}
+
+html.elms-helper-dark .bg-light,
+html.elms-helper-dark .course-content .section.main,
+html.elms-helper-dark .activity-item,
+html.elms-helper-dark .well,
+html.elms-helper-dark .box,
+html.elms-helper-dark .secondary-navigation,
+html.elms-helper-dark .nav-tabs .nav-link.active,
+html.elms-helper-dark .dropdown-item:hover,
+html.elms-helper-dark .dropdown-item:focus,
+html.elms-helper-dark .courseindex .courseindex-item:hover {
+  background-color: var(--eh-bg-elevated) !important;
+  color: var(--eh-text) !important;
+  border-color: var(--eh-border) !important;
+}
+
+html.elms-helper-dark .dropdown-item {
+  color: var(--eh-text) !important;
+}
+
+/* Secondary / light / pagination / carousel / floating help buttons */
+html.elms-helper-dark .btn-light,
+html.elms-helper-dark .btn-secondary,
+html.elms-helper-dark .btn-outline-secondary,
+html.elms-helper-dark .btn-footer-popover,
+html.elms-helper-dark .drawer-toggles .drawer-toggler .btn,
+html.elms-helper-dark .page-link,
+html.elms-helper-dark .paged-content-page-container .btn,
+html.elms-helper-dark .block-controls .btn,
+html.elms-helper-dark [data-region="paging-bar"] .btn {
+  background-color: var(--eh-bg-elevated) !important;
+  color: var(--eh-text) !important;
+  border-color: #475569 !important;
+}
+
+html.elms-helper-dark .btn-light:hover,
+html.elms-helper-dark .btn-secondary:hover,
+html.elms-helper-dark .btn-outline-secondary:hover,
+html.elms-helper-dark .btn-footer-popover:hover,
+html.elms-helper-dark .drawer-toggles .drawer-toggler .btn:hover,
+html.elms-helper-dark .page-link:hover {
+  background-color: var(--eh-bg-hover) !important;
+  color: var(--eh-text-strong) !important;
+}
+
+/* Links */
+html.elms-helper-dark a:not(.btn):not(.elms-helper-badge):not(.nav-link) {
+  color: var(--eh-link);
+}
+
+html.elms-helper-dark a:not(.btn):not(.elms-helper-badge):not(.nav-link):hover {
+  color: var(--eh-link-hover);
+}
+
+/* Tables */
+html.elms-helper-dark table,
+html.elms-helper-dark th,
+html.elms-helper-dark td {
+  background-color: var(--eh-bg-surface) !important;
+  color: var(--eh-text) !important;
+  border-color: var(--eh-border) !important;
+}
+
+html.elms-helper-dark thead th,
+html.elms-helper-dark .table-striped tbody tr:nth-of-type(odd) td {
+  background-color: var(--eh-bg-elevated) !important;
+}
+
+/* Form controls */
+html.elms-helper-dark input:not([type="checkbox"]):not([type="radio"]),
+html.elms-helper-dark select,
+html.elms-helper-dark textarea,
+html.elms-helper-dark .form-control,
+html.elms-helper-dark .custom-select {
+  background-color: var(--eh-bg-page) !important;
+  color: var(--eh-text) !important;
+  border-color: #475569 !important;
+}
+
+html.elms-helper-dark .text-dark,
+html.elms-helper-dark .text-body {
+  color: var(--eh-text) !important;
+}
+
+html.elms-helper-dark .text-muted {
+  color: var(--eh-text-muted) !important;
+}
+
+/* Keep badges high-contrast in dark mode */
+html.elms-helper-dark .elms-helper-badge--urgent {
+  background-color: #881337 !important;
+  color: #fecdd3 !important;
+  border-color: #be123c;
+}
+
+html.elms-helper-dark .elms-helper-badge--warning {
+  background-color: #78350f !important;
+  color: #fde68a !important;
+  border-color: #b45309;
+}
+
+html.elms-helper-dark .elms-helper-badge--normal {
+  background-color: #134e4a !important;
+  color: #99f6e4 !important;
+  border-color: #0f766e;
+}
+
+html.elms-helper-dark .elms-helper-table-toolbar {
+  background-color: var(--eh-bg-surface) !important;
+  border-color: var(--eh-border) !important;
+  color: var(--eh-text) !important;
+}
+
+html.elms-helper-dark .elms-helper-toolbar-btn {
+  background-color: var(--eh-bg-page) !important;
+  border-color: #475569 !important;
+  color: var(--eh-text) !important;
+}

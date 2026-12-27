@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="ja">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Moodle / ELMS Helper 設定</title>
+    <link rel="stylesheet" href="styles/ui.css" />
+  </head>
+  <body class="options-body">
+    <header class="topbar" style="border-radius: 10px; margin-bottom: 16px;">
+      <h1>Moodle / ELMS Helper 設定</h1>
+      <div class="topbar-actions">
+        <a id="options-open-lms-btn" class="btn btn-ghost-light hidden" href="#" target="_blank" rel="noopener noreferrer">LMSを開く</a>
+      </div>
+    </header>
+
+    <div id="status-banner" class="status-banner"></div>
+
+    <section class="section-card">
+      <h2>対応サイト管理（Moodle / LMS を追加）</h2>
+      <p class="field-desc" style="margin-top: 0;">
+        お使いの大学の Moodle サイトを開いてポップアップからワンクリックで追加するか、下に LMS の URL を入力してください（Chrome の権限確認ダイアログが表示されます）。
+      </p>
+      <div style="display: flex; gap: 8px; margin-top: 10px;">
+        <input type="url" id="custom-domain-input" class="input grow" placeholder="例: https://lms.example.ac.jp" />
+        <button type="button" id="add-domain-btn" class="btn btn-primary">サイトを追加</button>
+      </div>
+      <ul id="custom-domain-list" class="domain-list"></ul>
+    </section>
+
+    <section class="section-card">
+      <h2>表示・テーマ</h2>
+      <div class="field-row">
+        <div>
+          <strong>ダークモード</strong>
+          <div class="field-desc">夜の課題作業向け。画像・PDF・数式を崩さずに適用します。</div>
+        </div>
+        <select id="opt-dark-mode" class="select">
+          <option value="auto">OS設定に連動 (Auto)</option>
+          <option value="on">常にダーク</option>
+          <option value="off">常にライト</option>
+        </select>
+      </div>
+      <div class="field-row">
+        <div>
+          <strong>締切カウントダウンバッジ</strong>
+          <div class="field-desc">課題一覧・カレンダーの日付横に「あと○時間」を色付き表示します。</div>
+        </div>
+        <input type="checkbox" id="opt-countdown" />
+      </div>
+      <div class="field-row">
+        <div>
+          <strong>提出済み／未提出の色分け</strong>
+          <div class="field-desc">未提出行を赤い左バーで強調し、提出済み行を控えめに表示します。</div>
+        </div>
+        <input type="checkbox" id="opt-highlight" />
+      </div>
+      <div class="field-row">
+        <div>
+          <strong>ダッシュボード集約ウィジェット</strong>
+          <div class="field-desc">LMS トップ・ダッシュボード上部に全科目の直近締切を一覧表示します。</div>
+        </div>
+        <input type="checkbox" id="opt-dashboard" />
+      </div>
+      <div class="field-row">
+        <div>
+          <strong>課題テーブルのソート・フィルタバー</strong>
+          <div class="field-desc">Moodle の課題一覧表の上に未提出フィルタと締切ソートを追加します。</div>
+        </div>
+        <input type="checkbox" id="opt-table-controls" />
+      </div>
+    </section>
+
+    <section class="section-card">
+      <h2>締切通知・バッジ</h2>
+      <div class="field-row">
+        <div>
+          <strong>締切前ブラウザ通知</strong>
+          <div class="field-desc">ローカルキャッシュをもとに締切前にデスクトップ通知を表示します。</div>
+        </div>
+        <input type="checkbox" id="opt-notifications" />
+      </div>
+      <div class="field-row">
+        <div>
+          <strong>通知タイミング</strong>
+          <div class="field-desc">複数選択できます（デフォルト: 24時間前・6時間前）。</div>
+        </div>
+        <div style="display: flex; gap: 12px;">
+          <label><input type="checkbox" class="opt-lead" value="24" /> 24時間前</label>
+          <label><input type="checkbox" class="opt-lead" value="6" /> 6時間前</label>
+          <label><input type="checkbox" class="opt-lead" value="1" /> 1時間前</label>
+        </div>
+      </div>
+      <div class="field-row">
+        <div>
+          <strong>アイコンバッジに24時間以内の未提出件数を表示</strong>
+          <div class="field-desc">拡張機能アイコン右上に件数を表示します。</div>
+        </div>
+        <input type="checkbox" id="opt-badge-count" />
+      </div>
+    </section>
+
+    <section class="section-card">
+      <h2>非表示コース設定</h2>
+      <p class="field-desc" style="margin-top: 0;">
+        ダッシュボード集約や通知から除外したいコース名の一部を1行ずつ入力してください（例: オリエンテーション、図書館ガイダンス）。
+      </p>
+      <textarea id="opt-hidden-courses" class="textarea" rows="3" style="width: 100%; margin-top: 6px;"></textarea>
+      <div style="margin-top: 8px;">
+        <button type="button" id="save-hidden-courses-btn" class="btn btn-primary">非表示コースを保存</button>
+      </div>
+    </section>
+
+    <section class="section-card">
+      <h2>プライバシー・ローカルキャッシュ管理</h2>
+      <div class="field-row">
+        <div>
+          <strong>課題メタデータのローカルキャッシュを許可</strong>
+          <div class="field-desc">ポップアップ表示と締切通知のため、課題タイトル・科目名・締切日時・URL のみをブラウザ内（chrome.storage.local）に保存します。成績や提出内容は保存せず、外部送信は一切行いません。</div>
+        </div>
+        <input type="checkbox" id="opt-cache" />
+      </div>
+      <div class="field-row">
+        <div>
+          <strong>保存済みキャッシュを削除</strong>
+          <div class="field-desc" id="cache-meta-text">確認中...</div>
+        </div>
+        <button type="button" id="clear-cache-btn" class="btn btn-danger">キャッシュを削除</button>
+      </div>
+    </section>
+
+    <script type="module" src="options/options.js"></script>
+  </body>
+</html>
