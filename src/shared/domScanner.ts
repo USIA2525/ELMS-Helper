@@ -23,6 +23,74 @@ const SKIP_TAGS = new Set([
   'BUTTON',
 ]);
 
+
+const NON_DEADLINE_LABEL_RE =
+  /(?:開始済み|開始日時|開始予定|開始日|受験開始|実施日時|完了日時|完了日|終了日時|提出日時|最終更新|更新日時|変更日時|採点日時|評定日時|作成日時|登録日時|投稿日時|アクセス日時|最終アクセス|確認日時|受験日時|受験完了|継続時間|\bopened\b|\bstarted(?:\s+on)?\b|\bstart\s+date\b|\bcompleted(?:\s+on)?\b|\bfinished\b|\bsubmitted(?:\s+on)?\b|\blast\s+modified\b|\bmodified\b|\bgraded(?:\s+on)?\b|\bcreated(?:\s+on)?\b|\bposted\b|\blast\s+access\b|\btime\s+taken\b)/i;
+
+const NON_ASSIGNMENT_TABLE_SELECTOR = [
+  'table.quizreviewsummary',
+  'table.quizattemptsummary',
+  'table.quizsummaryofattempt',
+  'table.submissionsummarytable',
+  'table.feedbacktable',
+  'table.user-grade',
+  'table.forumheaderlist',
+].join(', ');
+
+function isKeyValueTable(table: HTMLTableElement): boolean {
+  const tbody = table.tBodies[0];
+  if (!tbody) return false;
+  const rows = Array.from(tbody.rows);
+  if (rows.length === 0) return false;
+  const kvRows = rows.filter(
+    (r) => r.querySelectorAll('th').length >= 1 && r.querySelectorAll('td').length <= 1
+  );
+  return kvRows.length * 2 >= rows.length;
+}
+
+function getRowOrSiblingLabel(el: Element): string {
+  const tag = el.tagName;
+  if (tag === 'TD') {
+    const prev = el.previousElementSibling;
+    if (prev && prev.tagName === 'TH') {
+      return (prev.textContent || '').trim();
+    }
+    const tr = el.closest('tr');
+    const th = tr?.querySelector('th');
+    if (th) {
+      return (th.textContent || '').trim();
+    }
+  }
+  if (tag === 'DD') {
+    const prev = el.previousElementSibling;
+    if (prev && prev.tagName === 'DT') {
+      return (prev.textContent || '').trim();
+    }
+  }
+  return '';
+}
+
+function isNonDeadlineContext(el: Element, ownText: string): boolean {
+  if (el.closest('table.quizreviewsummary, table.quizattemptsummary, table.quizsummaryofattempt')) {
+    return true;
+  }
+  const parentTable = el.closest('table');
+  if (parentTable && isKeyValueTable(parentTable)) {
+    const label = getRowOrSiblingLabel(el);
+    if (label && NON_DEADLINE_LABEL_RE.test(label)) return true;
+  }
+  const rowLabel = getRowOrSiblingLabel(el);
+  if (rowLabel && NON_DEADLINE_LABEL_RE.test(rowLabel)) {
+    return true;
+  }
+  // Check inline label prefix before the date (e.g.  開始済み: 2026年...)
+  const prefixMatch = ownText.match(/^([^\d]{1,30})[:：]/);
+  if (prefixMatch && NON_DEADLINE_LABEL_RE.test(prefixMatch[1])) {
+    return true;
+  }
+  return false;
+}
+
 const SUBMITTED_PATTERNS = [
   /評定のため提出済み/,
   /提出済み/,
@@ -131,6 +199,8 @@ export function scanAndEnhanceDom(
         const parsed = parseDeadlineText(text);
         if (!parsed) continue;
 
+        if (isNonDeadlineContext(el, text)) continue;
+
         let childHasDate = false;
         for (const child of Array.from(el.children)) {
           if (parseDeadlineText(child.textContent || '')) {
@@ -226,6 +296,8 @@ function enhanceAssignmentTables(doc: Document): void {
     try {
       if (table.hasAttribute(TABLE_CTRL_ATTR)) continue;
       if (isInsideSkippedElement(table)) continue;
+      if (table.matches(NON_ASSIGNMENT_TABLE_SELECTOR)) continue;
+      if (isKeyValueTable(table)) continue;
 
       const tbody = table.tBodies[0];
       if (!tbody) continue;

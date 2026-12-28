@@ -62,4 +62,64 @@ describe('domScanner', () => {
     expect(dom.window.document.querySelectorAll('.elms-helper-badge')).toHaveLength(2);
     expect(dom.window.document.querySelectorAll('.elms-helper-table-toolbar')).toHaveLength(1);
   });
+
+  it('does not attach overdue badges or table toolbar to quiz attempt summary tables', () => {
+    const now = new Date(2026, 11, 28, 23, 30, 0).getTime();
+    const dom = new JSDOM(`
+      <html><body>
+        <h1>Unit 4: Reflection</h1>
+        <div class="activity-dates">
+          <div><strong>開始済み:</strong> 2026年 12月 22日(火曜日) 16:20</div>
+          <div><strong>終了予定:</strong> 2027年 01月 5日(火曜日) 15:10</div>
+        </div>
+        <table class="generaltable">
+          <tbody>
+            <tr><th>ステータス</th><td>終了</td></tr>
+            <tr><th>開始日時</th><td>2026年 12月 26日(土曜日) 16:45</td></tr>
+            <tr><th>完了日時</th><td>2026年 12月 26日(土曜日) 16:58</td></tr>
+            <tr><th>継続時間</th><td>13 分 16 秒</td></tr>
+            <tr><th>評点</th><td>未評定</td></tr>
+          </tbody>
+        </table>
+      </body></html>
+    `);
+
+    const result = scanAndEnhanceDom(dom.window.document, 'https://lms.example.ac.jp', {
+      enableCountdownBadges: true,
+      enableSubmissionHighlight: true,
+      enableTableControls: true,
+      now,
+    });
+
+    expect(result.badgesAdded).toBe(0);
+    expect(dom.window.document.querySelectorAll('.elms-helper-badge')).toHaveLength(0);
+    expect(dom.window.document.querySelectorAll('.elms-helper-table-toolbar')).toHaveLength(0);
+  });
+
+  it('skips non-deadline timestamps in assignment submission detail tables (JP & EN)', () => {
+    const now = new Date(2026, 11, 28, 23, 30, 0).getTime();
+    const dom = new JSDOM(`
+      <html><body>
+        <table class="generaltable submissionsummarytable">
+          <tbody>
+            <tr><th>最終更新</th><td>2026年 12月 25日(金曜日) 10:00</td></tr>
+            <tr><th>Started on</th><td>Friday, 25 December 2026, 10:00 AM</td></tr>
+            <tr><th>Completed on</th><td>Friday, 25 December 2026, 10:15 AM</td></tr>
+            <tr><th>締切日時</th><td>2027年 01月 5日(火曜日) 15:10</td></tr>
+          </tbody>
+        </table>
+      </body></html>
+    `);
+
+    const result = scanAndEnhanceDom(dom.window.document, 'https://lms.example.ac.jp', {
+      enableCountdownBadges: true,
+      enableSubmissionHighlight: true,
+      enableTableControls: true,
+      now,
+    });
+
+    expect(result.badgesAdded).toBe(1);
+    expect(dom.window.document.querySelectorAll('.elms-helper-badge')).toHaveLength(1);
+    expect(dom.window.document.querySelectorAll('.elms-helper-table-toolbar')).toHaveLength(0);
+  });
 });

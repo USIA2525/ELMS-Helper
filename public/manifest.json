@@ -2,7 +2,7 @@
   "manifest_version": 3,
   "name": "Moodle / ELMS Helper - 課題締切・ダッシュボード＆ダークモード",
   "short_name": "Moodle Helper",
-  "version": "1.2.0",
+  "version": "1.2.1",
   "description": "任意のMoodle（LMS / ELMS）に締切カウントダウン・提出色分け・ダッシュボード集約・Googleカレンダー連携・ダークモード・締切通知を追加します。外部送信なし・ブラウザ完結。",
   "icons": {
     "16": "icons/icon16.png",
