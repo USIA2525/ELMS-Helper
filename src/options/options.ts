@@ -7,10 +7,13 @@ import {
   saveSettings,
 } from '../shared/storage';
 import { applyUiTheme } from '../shared/theme';
-import type { DarkModeSetting, ExtensionSettings } from '../shared/types';
+import type { CalendarProvider, DarkModeSetting, ExtensionSettings } from '../shared/types';
 
 const bannerEl = document.getElementById('status-banner') as HTMLDivElement;
 const openLmsBtn = document.getElementById('options-open-lms-btn') as HTMLAnchorElement;
+const moodleExportBtn = document.getElementById('options-moodle-export-btn') as HTMLAnchorElement;
+const calProviderEl = document.getElementById('opt-cal-provider') as HTMLSelectElement;
+const icsAlarmsEl = document.getElementById('opt-ics-alarms') as HTMLInputElement;
 const darkModeEl = document.getElementById('opt-dark-mode') as HTMLSelectElement;
 const countdownEl = document.getElementById('opt-countdown') as HTMLInputElement;
 const highlightEl = document.getElementById('opt-highlight') as HTMLInputElement;
@@ -44,8 +47,11 @@ async function refreshOpenLmsLink(): Promise<void> {
   if (origin) {
     openLmsBtn.href = `${origin}/my/`;
     openLmsBtn.classList.remove('hidden');
+    moodleExportBtn.href = `${origin}/calendar/export.php`;
+    moodleExportBtn.classList.remove('hidden');
   } else {
     openLmsBtn.classList.add('hidden');
+    moodleExportBtn.classList.add('hidden');
   }
 }
 
@@ -105,6 +111,8 @@ async function saveToggle(partial: Partial<ExtensionSettings>, label: string): P
 async function initOptions(): Promise<void> {
   currentSettings = await getSettings();
 
+  calProviderEl.value = currentSettings.calendarProvider;
+  icsAlarmsEl.checked = currentSettings.icsIncludeAlarms;
   darkModeEl.value = currentSettings.darkMode;
   applyUiTheme(currentSettings.darkMode);
   countdownEl.checked = currentSettings.enableCountdownBadges;
@@ -123,6 +131,15 @@ async function initOptions(): Promise<void> {
   renderCustomDomains();
   await Promise.all([refreshCacheMeta(), refreshOpenLmsLink()]);
 
+  calProviderEl.addEventListener('change', () => {
+    void saveToggle(
+      { calendarProvider: calProviderEl.value as CalendarProvider },
+      'カレンダー連携先'
+    );
+  });
+  icsAlarmsEl.addEventListener('change', () => {
+    void saveToggle({ icsIncludeAlarms: icsAlarmsEl.checked }, '.ics リマインダー設定');
+  });
   darkModeEl.addEventListener('change', () => {
     const mode = darkModeEl.value as DarkModeSetting;
     applyUiTheme(mode);

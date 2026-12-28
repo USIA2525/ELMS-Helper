@@ -4,6 +4,7 @@ export const STORAGE_KEYS = {
   SETTINGS: 'elms_helper_settings_v1',
   DEADLINE_CACHE: 'elms_helper_cache_v1',
   LOCAL_DONE: 'elms_helper_local_done_v1',
+  ITEM_META: 'elms_helper_item_meta_v1',
   NOTIFIED: 'elms_helper_notified_v1',
 } as const;
 
@@ -26,6 +27,8 @@ export const DEFAULT_SETTINGS: ExtensionSettings = {
   enableNotifications: true,
   notifyLeadHours: [24, 6],
   enableBadgeCount: true,
+  calendarProvider: 'google',
+  icsIncludeAlarms: true,
   customDomains: [],
   hiddenCourses: [],
   widgetCollapsed: false,

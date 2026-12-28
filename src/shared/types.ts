@@ -4,7 +4,11 @@ export type SubmissionStatus = 'submitted' | 'unsubmitted' | 'unknown';
 
 export type DarkModeSetting = 'off' | 'on' | 'auto';
 
-export type SortMode = 'due-asc' | 'due-desc' | 'course-asc';
+export type SortMode = 'due-asc' | 'due-desc' | 'course-asc' | 'priority-desc';
+
+export type CalendarProvider = 'google' | 'outlook';
+
+export type ItemPriority = 'high' | 'normal' | 'low';
 
 export interface AssignmentItem {
   /** Stable identifier (e.g. moodle-event-12345 or normalized URL/title+due hash) */
@@ -30,11 +34,11 @@ export interface AssignmentItem {
 export interface ExtensionSettings {
   /** Dark mode preference */
   darkMode: DarkModeSetting;
-  /** Enable deadline countdown badges on ELMS pages */
+  /** Enable deadline countdown badges on LMS pages */
   enableCountdownBadges: boolean;
   /** Enable submitted/unsubmitted visual highlighting */
   enableSubmissionHighlight: boolean;
-  /** Enable dashboard aggregation widget on ELMS home/dashboard */
+  /** Enable dashboard aggregation widget on LMS home/dashboard */
   enableDashboardWidget: boolean;
   /** Enable table filter/sort bar on assignment list pages */
   enableTableControls: boolean;
@@ -42,10 +46,14 @@ export interface ExtensionSettings {
   enableDeadlineCache: boolean;
   /** Enable browser notifications before deadlines */
   enableNotifications: boolean;
-  /** Lead times in hours before deadline to notify (e.g. [24, 6, 1]) */
+  /** Lead times in hours before deadline to notify (e.g. [24, 6]) */
   notifyLeadHours: number[];
   /** Show count of <=24h unsubmitted items on extension toolbar icon */
   enableBadgeCount: boolean;
+  /** Preferred 1-click calendar provider */
+  calendarProvider: CalendarProvider;
+  /** Include VALARM reminders in exported .ics files */
+  icsIncludeAlarms: boolean;
   /** Custom additional Moodle origins (e.g. ["https://lms.example.ac.jp"]) */
   customDomains: string[];
   /** Hidden course names (exact or substring match) */
@@ -63,6 +71,19 @@ export interface DeadlineCache {
 export interface LocalDoneMap {
   /** assignment id -> timestamp marked done locally */
   [assignmentId: string]: number;
+}
+
+export interface ItemMeta {
+  /** Optional local note (e.g. "Submit via GitHub") */
+  note?: string;
+  /** Optional priority tag */
+  priority?: ItemPriority;
+  /** Timestamp when user clicked "Add to Calendar" */
+  calendarAddedAt?: number;
+}
+
+export interface ItemMetaMap {
+  [assignmentId: string]: ItemMeta;
 }
 
 export interface NotifiedMap {

@@ -82,9 +82,9 @@ body {
 }
 
 body.popup-body {
-  width: 400px;
-  min-height: 360px;
-  max-height: 580px;
+  width: 420px;
+  min-height: 400px;
+  max-height: 600px;
   display: flex;
   flex-direction: column;
 }
@@ -100,14 +100,14 @@ body.options-body {
   align-items: center;
   justify-content: space-between;
   gap: 8px;
-  padding: 12px 14px;
+  padding: 10px 14px;
   background: linear-gradient(135deg, #0e7490 0%, #0f766e 100%);
   color: #ffffff;
 }
 
 .topbar h1 {
   margin: 0;
-  font-size: 15px;
+  font-size: 14.5px;
   font-weight: 700;
 }
 
@@ -122,20 +122,27 @@ body.options-body {
   align-items: center;
   justify-content: center;
   gap: 4px;
-  padding: 5px 10px;
+  padding: 4px 9px;
   border-radius: 6px;
   border: 1px solid var(--border);
   background: var(--surface);
   color: var(--text);
   font-family: inherit;
-  font-size: 12px;
+  font-size: 11.5px;
   font-weight: 600;
   cursor: pointer;
   text-decoration: none;
+  white-space: nowrap;
 }
 
 .btn:hover {
   background: var(--surface-alt);
+}
+
+.btn.active {
+  background: #0e7490;
+  border-color: #0e7490;
+  color: #ffffff;
 }
 
 .btn-primary {
@@ -168,19 +175,51 @@ body.options-body {
   background: rgba(255, 255, 255, 0.28);
 }
 
+.tab-strip {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  padding: 6px 12px;
+  background: var(--surface-alt);
+  border-bottom: 1px solid var(--border);
+}
+
+.tab-group {
+  display: flex;
+  gap: 4px;
+}
+
 .toolbar {
   display: flex;
   flex-wrap: wrap;
+  align-items: center;
   gap: 6px;
   padding: 8px 12px;
   background: var(--surface);
   border-bottom: 1px solid var(--border);
 }
 
+.quick-cal-panel {
+  padding: 8px 12px;
+  background: var(--surface-alt);
+  border-bottom: 1px solid var(--border);
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  font-size: 11.5px;
+}
+
+.quick-cal-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
 .input, .select, .textarea {
   font-family: inherit;
   font-size: 12px;
-  padding: 5px 8px;
+  padding: 4px 8px;
   border-radius: 6px;
   border: 1px solid var(--border);
   background: var(--surface);
@@ -188,7 +227,16 @@ body.options-body {
 }
 
 .input.grow {
-  flex: 1 1 140px;
+  flex: 1 1 130px;
+}
+
+.check-inline {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 11.5px;
+  cursor: pointer;
+  user-select: none;
 }
 
 .list {
@@ -203,9 +251,9 @@ body.options-body {
 .item {
   display: grid;
   grid-template-columns: auto 1fr auto;
-  align-items: center;
-  gap: 10px;
-  padding: 10px 12px;
+  align-items: start;
+  gap: 9px;
+  padding: 9px 12px;
   border-bottom: 1px solid var(--border);
   border-left: 4px solid transparent;
 }
@@ -216,8 +264,14 @@ body.options-body {
 .item.urgency-normal { border-left-color: #0d9488; }
 .item.is-done { opacity: 0.55; border-left-color: #16a34a; }
 
+.item-title-row {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  flex-wrap: wrap;
+}
+
 .item-title {
-  display: block;
   font-weight: 600;
   color: var(--text);
   text-decoration: none;
@@ -233,10 +287,50 @@ body.options-body {
   text-decoration: line-through;
 }
 
+.course-dot {
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
 .item-meta {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  flex-wrap: wrap;
   font-size: 11px;
   color: var(--muted);
   margin-top: 2px;
+}
+
+.item-note-row {
+  margin-top: 4px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.item-note-text {
+  font-size: 11px;
+  color: var(--text);
+  background: var(--surface-alt);
+  padding: 2px 6px;
+  border-radius: 4px;
+  border: 1px solid var(--border);
+}
+
+.item-note-input {
+  width: 100%;
+  margin-top: 4px;
+  font-size: 11.5px;
+  padding: 3px 6px;
+  border: 1px solid var(--accent);
+  border-radius: 4px;
+  background: var(--surface);
+  color: var(--text);
 }
 
 .item-right {
@@ -250,7 +344,7 @@ body.options-body {
   display: inline-block;
   padding: 2px 7px;
   border-radius: 999px;
-  font-size: 11px;
+  font-size: 10.5px;
   font-weight: 700;
   white-space: nowrap;
 }
@@ -261,18 +355,126 @@ body.options-body {
 .badge-overdue { background: var(--overdue-bg); color: var(--overdue-fg); }
 .badge-done { background: var(--done-bg); color: var(--done-fg); }
 
+.priority-btn {
+  border: 1px solid var(--border);
+  background: var(--surface-alt);
+  color: var(--muted);
+  border-radius: 4px;
+  padding: 0 5px;
+  font-size: 10px;
+  font-weight: 700;
+  cursor: pointer;
+}
+.priority-btn.high {
+  background: var(--urgent-bg);
+  color: var(--urgent-fg);
+  border-color: transparent;
+}
+.priority-btn.low {
+  opacity: 0.7;
+}
+
 .mini-link {
   font-size: 11px;
   color: var(--accent);
   text-decoration: none;
+  cursor: pointer;
+  background: none;
+  border: none;
+  padding: 0;
+  font-family: inherit;
 }
 
 .mini-link:hover {
   text-decoration: underline;
 }
 
+.cal-added-tag {
+  font-size: 10px;
+  color: var(--done-fg);
+  background: var(--done-bg);
+  padding: 1px 5px;
+  border-radius: 4px;
+  font-weight: 600;
+}
+
+/* Mini Monthly Calendar */
+.calendar-wrap {
+  padding: 8px 12px;
+  background: var(--surface);
+  border-bottom: 1px solid var(--border);
+}
+
+.cal-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 6px;
+}
+
+.cal-month-title {
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.cal-grid {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 2px;
+}
+
+.cal-dow {
+  text-align: center;
+  font-size: 10px;
+  font-weight: 700;
+  color: var(--muted);
+  padding: 2px 0;
+}
+
+.cal-cell {
+  min-height: 36px;
+  padding: 3px;
+  border: 1px solid transparent;
+  border-radius: 6px;
+  background: var(--surface-alt);
+  color: var(--text);
+  font-size: 11px;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+}
+
+.cal-cell.other-month {
+  opacity: 0.4;
+}
+
+.cal-cell.today {
+  border-color: var(--accent);
+  font-weight: 700;
+}
+
+.cal-cell.selected {
+  background: var(--accent);
+  color: #ffffff;
+}
+
+.cal-dots {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 2px;
+}
+
+.cal-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+}
+
 .empty-state {
-  padding: 28px 16px;
+  padding: 24px 16px;
   text-align: center;
   color: var(--muted);
 }
@@ -282,7 +484,7 @@ body.options-body {
   align-items: center;
   justify-content: space-between;
   gap: 8px;
-  padding: 8px 12px;
+  padding: 7px 12px;
   font-size: 11px;
   color: var(--muted);
   background: var(--surface-alt);

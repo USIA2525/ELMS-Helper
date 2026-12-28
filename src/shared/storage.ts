@@ -3,6 +3,8 @@ import type {
   AssignmentItem,
   DeadlineCache,
   ExtensionSettings,
+  ItemMeta,
+  ItemMetaMap,
   LocalDoneMap,
   NotifiedMap,
 } from './types';
@@ -24,6 +26,8 @@ export async function getSettings(): Promise<ExtensionSettings> {
         : [...DEFAULT_SETTINGS.notifyLeadHours],
       customDomains: Array.isArray(saved?.customDomains) ? saved.customDomains : [],
       hiddenCourses: Array.isArray(saved?.hiddenCourses) ? saved.hiddenCourses : [],
+      calendarProvider: saved?.calendarProvider === 'outlook' ? 'outlook' : 'google',
+      icsIncludeAlarms: saved?.icsIncludeAlarms ?? DEFAULT_SETTINGS.icsIncludeAlarms,
     };
   } catch {
     return { ...DEFAULT_SETTINGS };
@@ -86,13 +90,41 @@ export async function toggleLocalDone(assignmentId: string, done: boolean): Prom
   } else {
     delete map[assignmentId];
   }
-  // Prune entries older than 180 days
   const cutoff = Date.now() - 180 * 24 * 60 * 60 * 1000;
   for (const [key, ts] of Object.entries(map)) {
     if (ts < cutoff) delete map[key];
   }
   if (hasChromeStorage()) {
     await chrome.storage.local.set({ [STORAGE_KEYS.LOCAL_DONE]: map });
+  }
+  return map;
+}
+
+export async function getItemMetaMap(): Promise<ItemMetaMap> {
+  if (!hasChromeStorage()) return {};
+  try {
+    const result = await chrome.storage.local.get(STORAGE_KEYS.ITEM_META);
+    return (result[STORAGE_KEYS.ITEM_META] as ItemMetaMap | undefined) ?? {};
+  } catch {
+    return {};
+  }
+}
+
+export async function updateItemMeta(
+  assignmentId: string,
+  patch: Partial<ItemMeta>
+): Promise<ItemMetaMap> {
+  const map = await getItemMetaMap();
+  const prev = map[assignmentId] ?? {};
+  const next: ItemMeta = { ...prev, ...patch };
+  if (next.note === '') delete next.note;
+  if (!next.note && (!next.priority || next.priority === 'normal') && !next.calendarAddedAt) {
+    delete map[assignmentId];
+  } else {
+    map[assignmentId] = next;
+  }
+  if (hasChromeStorage()) {
+    await chrome.storage.local.set({ [STORAGE_KEYS.ITEM_META]: map });
   }
   return map;
 }
@@ -109,7 +141,6 @@ export async function getNotifiedMap(): Promise<NotifiedMap> {
 
 export async function saveNotifiedMap(map: NotifiedMap): Promise<void> {
   if (!hasChromeStorage()) return;
-  // Prune entries older than 30 days
   const cutoff = Date.now() - 30 * 24 * 60 * 60 * 1000;
   const pruned: NotifiedMap = {};
   for (const [k, v] of Object.entries(map)) {

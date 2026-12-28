@@ -29,6 +29,37 @@
     </section>
 
     <section class="section-card">
+      <h2>カレンダー連携</h2>
+      <div class="field-row">
+        <div>
+          <strong>ワンクリック登録先カレンダー</strong>
+          <div class="field-desc">各課題の追加ボタンで開くカレンダーサービスを選択します（OAuth 不要・外部送信なし）。</div>
+        </div>
+        <select id="opt-cal-provider" class="select">
+          <option value="google">Googleカレンダー</option>
+          <option value="outlook">Outlook / Microsoft 365</option>
+        </select>
+      </div>
+      <div class="field-row">
+        <div>
+          <strong>.ics 出力にリマインダー通知（VALARM）を含める</strong>
+          <div class="field-desc">「通知タイミング」で選択した時間前にカレンダー側でも自動通知されるようになります。</div>
+        </div>
+        <input type="checkbox" id="opt-ics-alarms" />
+      </div>
+      <div class="field-row">
+        <div>
+          <strong>自動同期（iCal 購読）とインポートへのショートカット</strong>
+          <div class="field-desc">Moodle 側の購読 URL を Google カレンダーに登録すると、以降の課題変更も自動で反映されます。</div>
+        </div>
+        <div style="display: flex; gap: 6px; flex-wrap: wrap;">
+          <a id="options-moodle-export-btn" class="btn hidden" href="#" target="_blank" rel="noopener noreferrer">Moodle購読URL取得</a>
+          <a class="btn btn-primary" href="https://calendar.google.com/calendar/u/0/r/settings/export" target="_blank" rel="noopener noreferrer">Google取込画面</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="section-card">
       <h2>表示・テーマ</h2>
       <div class="field-row">
         <div>
@@ -83,7 +114,7 @@
       <div class="field-row">
         <div>
           <strong>通知タイミング</strong>
-          <div class="field-desc">複数選択できます（デフォルト: 24時間前・6時間前）。</div>
+          <div class="field-desc">複数選択できます（デフォルト: 24時間前・6時間前）。.ics アラームにも連動します。</div>
         </div>
         <div style="display: flex; gap: 12px;">
           <label><input type="checkbox" class="opt-lead" value="24" /> 24時間前</label>

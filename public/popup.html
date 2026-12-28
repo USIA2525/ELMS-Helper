@@ -20,14 +20,53 @@
       <button type="button" id="site-enable-btn" class="btn btn-primary">このサイトを有効化</button>
     </div>
 
+    <div class="tab-strip">
+      <div class="tab-group">
+        <button type="button" class="btn active" id="tab-list-btn">リスト</button>
+        <button type="button" class="btn" id="tab-cal-btn">カレンダー</button>
+      </div>
+      <div class="tab-group">
+        <button type="button" class="btn" id="toggle-cal-panel-btn" title="カレンダー連携メニュー">連携</button>
+        <button type="button" class="btn" id="copy-md-btn" title="Markdownチェックリストをコピー">MD</button>
+        <button type="button" class="btn" id="export-ics-btn" title="全課題を.icsファイルで出力">.ics</button>
+      </div>
+    </div>
+
+    <div id="quick-cal-panel" class="quick-cal-panel hidden">
+      <div><strong>カレンダー簡単連携</strong>（通知アラーム付き .ics 対応）</div>
+      <div class="quick-cal-actions">
+        <button type="button" class="btn btn-primary" id="export-unsub-ics-btn">未完了のみ .ics</button>
+        <a class="btn" id="open-google-import-btn" href="https://calendar.google.com/calendar/u/0/r/settings/export" target="_blank" rel="noopener noreferrer">Google取込を開く</a>
+        <a class="btn hidden" id="open-moodle-export-btn" href="#" target="_blank" rel="noopener noreferrer">Moodle購読URL取得</a>
+      </div>
+    </div>
+
     <div class="toolbar">
-      <input type="search" id="search-input" class="input grow" placeholder="課題・科目を検索" />
-      <select id="dark-mode-select" class="select" title="ダークモード">
-        <option value="auto">配色: 自動</option>
-        <option value="on">配色: ダーク</option>
-        <option value="off">配色: ライト</option>
+      <input type="search" id="search-input" class="input grow" placeholder="課題・科目・メモを検索" />
+      <select id="period-select" class="select" title="表示期間">
+        <option value="all">全期間</option>
+        <option value="24">24h以内</option>
+        <option value="72">72h以内</option>
+        <option value="168">7日以内</option>
       </select>
-      <button type="button" class="btn" id="export-ics-btn" title="全課題を.icsファイルで出力">.ics</button>
+      <select id="dark-mode-select" class="select" title="配色テーマ">
+        <option value="auto">自動</option>
+        <option value="on">ダーク</option>
+        <option value="off">ライト</option>
+      </select>
+      <label class="check-inline">
+        <input type="checkbox" id="hide-done-check" />
+        未完了のみ
+      </label>
+    </div>
+
+    <div id="calendar-wrap" class="calendar-wrap hidden">
+      <div class="cal-header">
+        <button type="button" class="btn" id="cal-prev-btn">前月</button>
+        <span id="cal-month-title" class="cal-month-title"></span>
+        <button type="button" class="btn" id="cal-next-btn">次月</button>
+      </div>
+      <div id="cal-grid" class="cal-grid"></div>
     </div>
 
     <ul id="deadline-list" class="list"></ul>
